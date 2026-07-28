@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ちび袋アプリ | みんなの疑問・回答知恵袋</title>
+    <meta name="description" content="シンプルで使いやすい社内・個人向けQ&A知恵袋アプリケーションです。">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="logo">
+                <i class="fa-solid fa-lightbulb logo-icon"></i>
+                <span class="logo-text">ちび袋<span class="highlight">アプリ</span></span>
+            </div>
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="searchInput" placeholder="質問をキーワードや作者で検索...">
+            </div>
+            <button class="btn btn-primary" id="openQuestionModalBtn">
+                <i class="fa-solid fa-pen-to-square"></i> 質問する
+            </button>
+        </div>
+    </header>
+
+    <main class="main-layout container">
+        <!-- Sidebar Category Filter -->
+        <aside class="sidebar">
+            <div class="card category-card">
+                <h3 class="sidebar-title"><i class="fa-solid fa-list"></i> カテゴリ一覧</h3>
+                <ul class="category-list" id="categoryList">
+                    <li class="category-item active" data-category="all">
+                        <span><i class="fa-solid fa-globe"></i> すべての質問</span>
+                        <span class="badge" id="countAll">0</span>
+                    </li>
+                    <li class="category-item" data-category="IT・テクノロジー">
+                        <span><i class="fa-solid fa-laptop-code"></i> IT・テクノロジー</span>
+                    </li>
+                    <li class="category-item" data-category="ビジネス・仕事">
+                        <span><i class="fa-solid fa-briefcase"></i> ビジネス・仕事</span>
+                    </li>
+                    <li class="category-item" data-category="雑談・質問">
+                        <span><i class="fa-solid fa-comments"></i> 雑談・質問</span>
+                    </li>
+                    <li class="category-item" data-category="その他">
+                        <span><i class="fa-solid fa-ellipsis"></i> その他</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="card info-card">
+                <h4><i class="fa-solid fa-circle-info"></i> ちび袋アプリとは？</h4>
+                <p>誰でも気軽に質問・回答ができる社内向けナレッジ共有掲示板です。ブラウザからいつでも投稿・閲覧できます。</p>
+            </div>
+        </aside>
+
+        <!-- Main Feed -->
+        <section class="feed-section">
+            <div class="feed-header">
+                <h2 id="feedTitle"><i class="fa-solid fa-layer-group"></i> 新着の質問一覧</h2>
+                <div class="sort-tabs">
+                    <button class="tab-btn active" data-sort="newest">最新順</button>
+                    <button class="tab-btn" data-sort="likes">人気順</button>
+                </div>
+            </div>
+
+            <div id="questionsContainer" class="questions-list">
+                <!-- JavaScriptで動的生成 -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal: 新規質問投稿 -->
+    <div class="modal-overlay" id="questionModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-circle-question"></i> 新しい質問を投稿</h3>
+                <button class="close-btn" id="closeQuestionModalBtn">&times;</button>
+            </div>
+            <form id="questionForm">
+                <div class="form-group">
+                    <label for="qAuthor">お名前（任意）</label>
+                    <input type="text" id="qAuthor" placeholder="例: 匿名さん、業務太郎" value="匿名さん">
+                </div>
+                <div class="form-group">
+                    <label for="qCategory">カテゴリ <span class="required">*</span></label>
+                    <select id="qCategory" required>
+                        <option value="IT・テクノロジー">IT・テクノロジー</option>
+                        <option value="ビジネス・仕事">ビジネス・仕事</option>
+                        <option value="雑談・質問">雑談・質問</option>
+                        <option value="その他">その他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="qTitle">質問のタイトル <span class="required">*</span></label>
+                    <input type="text" id="qTitle" placeholder="例: ○○の使い方が知りたいです" required>
+                </div>
+                <div class="form-group">
+                    <label for="qContent">詳しい質問内容 <span class="required">*</span></label>
+                    <textarea id="qContent" rows="5" placeholder="具体的にお困りの点や聞きたいことを記述してください..." required></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelQuestionBtn">キャンセル</button>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> 投稿する</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">メッセージ通知</div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
